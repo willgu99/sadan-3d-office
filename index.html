@@ -1068,12 +1068,29 @@ function initOffice() {
     agents.forEach(function (a) {
       if (a.data.alert && mode === "work") {
         showBubble(a, "! " + a.data.name + " · 캡틴 확인 필요", true);
-        a.bubble.style.marginTop = (-k * 38) + "px";
+
         k++;
       } else if (!a.speaking) hideBubble(a);
     });
   }
   refreshAlert();
+  // 보이는 말풍선끼리 겹치면 위쪽으로 밀어 올린다(매 화면마다, 2026-12-12 비서).
+  function spreadBubbles() {
+    var items = [];
+    agents.forEach(function (a) {
+      var b = a.bubble; if (!b.classList.contains("on")) return;
+      var m = parseFloat(b.style.marginTop) || 0; var r = b.getBoundingClientRect();
+      items.push({ b: b, l: r.left, rt: r.right, h: r.height, base: r.top - m });
+    });
+    items.sort(function (p, q) { return q.base - p.base; });
+    var placed = [];
+    items.forEach(function (it) {
+      var top = it.base, moved = true;
+      while (moved) { moved = false; placed.forEach(function (p) { if (it.l < p.rt + 4 && it.rt > p.l - 4 && top < p.top + p.h + 4 && top + it.h > p.top - 4) { top = p.top - it.h - 6; moved = true; } }); }
+      it.top = top; placed.push(it);
+      it.b.style.marginTop = (top - it.base) + "px";
+    });
+  }
 
   function addLog(html) {
     var p = document.createElement("p");
@@ -1251,6 +1268,7 @@ function initOffice() {
     controls.update();
     renderer.render(scene, camera);
     labelRenderer.render(scene, camera);
+    spreadBubbles();
   }
   animate();
 }
