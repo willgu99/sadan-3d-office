@@ -1059,13 +1059,18 @@ function initOffice() {
   }
   function hideBubble(a) {
     a.bubble.classList.remove("on");
+    a.bubble.style.marginTop = "";
     if (a.tag) a.tag.classList.remove("dim");
   }
-  // 클로드's 확인 필요 bubble shows during work mode
+  // 확인 필요 말풍선: 여러 명이면 이름을 붙이고 높이를 엇갈리게 띄워 겹치지 않게 한다(2026-12-12 비서).
   function refreshAlert() {
+    var k = 0;
     agents.forEach(function (a) {
-      if (a.data.alert && mode === "work") showBubble(a, "! 캡틴 확인 필요", true);
-      else if (!a.speaking) hideBubble(a);
+      if (a.data.alert && mode === "work") {
+        showBubble(a, "! " + a.data.name + " · 캡틴 확인 필요", true);
+        a.bubble.style.marginTop = (-k * 38) + "px";
+        k++;
+      } else if (!a.speaking) hideBubble(a);
     });
   }
   refreshAlert();
