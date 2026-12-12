@@ -1,0 +1,28 @@
+name: 사단 상태 갱신
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: status
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/update_status.mjs
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      - name: 바뀌었으면 올리기
+        run: |
+          if git diff --quiet status.js; then echo "변경 없음"; exit 0; fi
+          git config user.name "sadan-status-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.js
+          git commit -m "status 갱신"
+          git push
