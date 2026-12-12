@@ -138,7 +138,7 @@
 <div id="scene" aria-label="AI 사단 3D 사무실"></div>
 <div id="err" role="alert"></div>
 
-<div class="hud" id="status"><span class="live"></span><b id="statusTitle">사무실 현황</b><span id="statusSub">크루 7명 · 노션 실시간 연동 아님, 시안 예시</span></div>
+<div class="hud" id="status"><span class="live"></span><b id="statusTitle">사무실 현황</b><span id="statusSub">크루 6명 · 노션 실시간 연동 아님, 시안 예시</span></div>
 <div class="hud" id="hint">드래그해서 돌려보고, 캐릭터를 눌러 보세요</div>
 
 <aside class="hud" id="log" aria-live="polite">
@@ -202,20 +202,15 @@ function initOffice() {
       path:[[4.25,-2.3],[4.25,-1.15]], meetRot:0,
       doing:"화이트보드 앞에서 조사 자료를 비교표로 정리하고 있어요.",
       report:"조사 자료를 모아 비교표로 정리 중이에요." },
-    { id:"gurumi", tag:[-0.3,2.0], bub:[-0.35,2.5], name:"구르미", role:"대기 · 지원",     color:0x7fb6e8, css:"#7fb6e8", skin:0xf8d7b8, hair:0xffffff, kind:"cloud",
+    { id:"gurumi", tag:[-0.3,2.0], bub:[-0.35,2.5], name:"구르미(키링)", role:"조사 · 지원",     color:0x7fb6e8, css:"#7fb6e8", skin:0xf8d7b8, hair:0xffffff, kind:"cloud",
       home:[4.55,3.5], homeRot:Math.PI, pose:"sofa",
       path:[[4.55,2.95],[2.8,2.45]], meetRot:Math.PI,
       doing:"라운지에서 대기 중이에요. 일이 생기면 바로 투입돼요.",
       report:"대기 중이에요. 필요하면 바로 투입될게요." },
-    { id:"keyring", tag:[0.38,1.8], bub:[0.4,2.32], name:"키링",  role:"호출 대기",       color:0xf2b8c6, css:"#f2a0b5", skin:0xf8d7b8, hair:0xc25e7e, kind:"ring",
-      home:[5.85,3.5], homeRot:Math.PI, pose:"sofa",
-      path:[[5.85,2.95],[4.25,2.35]], meetRot:Math.PI,
-      doing:"라운지에서 조용히 대기 중이에요. 부르실 때만 대답해요.",
-      report:"부르시면 바로 대답할게요." }
   ];
   // 04 DB 상태 연결 (결재-91·97): status.js(깃허브 Actions가 30분마다 갱신, 건수만)를 읽어 문구를 바꾼다.
   var LIVE = window.SADAN_STATUS || null;
-  var BASE_SUB = "크루 7명 · 노션 실시간 연동 아님, 시안 예시";
+  var BASE_SUB = "크루 6명 · 노션 실시간 연동 아님, 시안 예시";
   if (LIVE && LIVE.crew) {
     CREW.forEach(function (c) { var s = LIVE.crew[c.id]; if (!s) return; if (s.doing) c.doing = s.doing; if (s.report) c.report = s.report; c.alert = !!s.alert; });
     BASE_SUB = "04 DB 기준 · " + (LIVE.updated || "") + " 갱신" + (LIVE.captain ? " · 캡틴 확인 대기 " + LIVE.captain + "건" : "");
