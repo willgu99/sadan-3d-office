@@ -1,7 +1,7 @@
 // 사단 3D 사무실 상태 갱신 (결재-97). 깃허브 Actions가 30분마다 실행한다.
 // 노션 04 AI 공용 업무 DB를 읽어 AI별 '건수'만 status.js에 쓴다. 공개 저장소라 업무 이름·내용은 넣지 않는다.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-const TOKEN = process.env.NOTION_TOKEN;
+const TOKEN = (process.env.NOTION_TOKEN || '').replace(/[^\x21-\x7e]/g, '');
 const DS = '42d55717-5570-81cb-bfc6-000bfd2f7c70';
 if (!TOKEN) { console.log('NOTION_TOKEN 없음 - 건너뜀'); process.exit(0); }
 const val = p => !p ? '' : (p.select?.name ?? p.status?.name ?? '');
