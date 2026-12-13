@@ -138,7 +138,7 @@
 <div id="scene" aria-label="AI 사단 3D 사무실"></div>
 <div id="err" role="alert"></div>
 
-<div class="hud" id="status"><span class="live"></span><b id="statusTitle">사무실 현황</b><span id="statusSub">크루 6명 · 노션 실시간 연동 아님, 시안 예시</span></div>
+<div class="hud" id="status"><span class="live"></span><b id="statusTitle">사무실 현황</b><span id="statusSub">크루 7명 · 노션 실시간 연동 아님, 시안 예시</span></div>
 <div class="hud" id="hint">드래그해서 돌려보고, 캐릭터를 눌러 보세요</div>
 
 <aside class="hud" id="log" aria-live="polite">
@@ -207,10 +207,15 @@ function initOffice() {
       path:[[4.55,2.95],[2.8,2.45]], meetRot:Math.PI,
       doing:"라운지에서 대기 중이에요. 일이 생기면 바로 투입돼요.",
       report:"대기 중이에요. 필요하면 바로 투입될게요." },
+    { id:"duet", tag:[0.45,1.8], bub:[0.2,2.34], name:"듀엣", role:"대기 업무 처리", color:0xe86a92, css:"#e86a92", skin:0xf6cfa8, hair:0x8a2f4d, kind:"ring",
+      home:[0,-2.42], homeRot:Math.PI, pose:"desk",
+      path:[[0,-1.72],[-0.95,-1.72],[-0.95,-1.35],[2.8,-1.35]], meetRot:0,
+      doing:"04 DB 대기 업무를 몇 시간마다 확인해 검수 대기까지 올려요. (12/14~20 시험 중)",
+      report:"대기 업무 확인 중이에요. 결과는 검수 대기로 올릴게요." },
   ];
   // 04 DB 상태 연결 (결재-91·97): status.js(깃허브 Actions가 30분마다 갱신, 건수만)를 읽어 문구를 바꾼다.
   var LIVE = window.SADAN_STATUS || null;
-  var BASE_SUB = "크루 6명 · 노션 실시간 연동 아님, 시안 예시";
+  var BASE_SUB = "크루 7명 · 노션 실시간 연동 아님, 시안 예시";
   if (LIVE && LIVE.crew) {
     CREW.forEach(function (c) { var s = LIVE.crew[c.id]; if (!s) return; if (s.doing) c.doing = s.doing; if (s.report) c.report = s.report; c.alert = !!s.alert; });
     BASE_SUB = "04 DB 기준 · " + (LIVE.updated || "") + " 갱신" + (LIVE.captain ? " · 캡틴 확인 대기 " + LIVE.captain + "건" : "");
@@ -563,6 +568,7 @@ function initOffice() {
   desk(-2.6, -3.2, screens[1], 0x8b6fd8);
   desk(-5.2, -0.6, screens[2], 0xe8843c);
   desk(-2.6, -0.6, screens[3], 0x5b84b8);
+  desk(0, -3.2, screenTex("#e86a92", "대기 업무"), 0xe86a92);
 
   /* ---------- whiteboard ---------- */
   var boardTex = canvasTex(384, 256, function (g, w, h) {
