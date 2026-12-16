@@ -2,7 +2,7 @@
 // 노션 04 AI 공용 업무 DB를 읽어 AI별 '건수'만 status.js에 쓴다. 공개 저장소라 업무 이름·내용은 넣지 않는다.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const TOKEN = (process.env.NOTION_TOKEN || '').replace(/[^\x21-\x7e]/g, '');
-const DS = '42d55717-5570-81cb-bfc6-000bfd2f7c70';
+const DS = '4380ba1e-5cd1-81bb-b9f7-000b9e856883';
 if (!TOKEN) { console.log('NOTION_TOKEN 없음 - 건너뜀'); process.exit(0); }
 const val = p => !p ? '' : (p.select?.name ?? p.status?.name ?? '');
 async function query(cursor) {
