@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>AI 사단 3D 사무실</title>
 <style>
+  /* 페이퍼로지(SIL OFL 1.1, fonts/OFL.txt). 자주 쓰는 한글 2,350자만 남긴 파일 */
+  @font-face { font-family: Paperlogy; font-weight: 500; font-display: swap; src: url(fonts/Paperlogy-5Medium.ttf); }
+  @font-face { font-family: Paperlogy; font-weight: 700; font-display: swap; src: url(fonts/Paperlogy-7Bold.ttf); }
+  @font-face { font-family: Paperlogy; font-weight: 900; font-display: swap; src: url(fonts/Paperlogy-9Black.ttf); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow: hidden; }
   body {
-    font-family: "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif;
+    font-family: Paperlogy, -apple-system, "Malgun Gothic", sans-serif;
     background:
       radial-gradient(1100px 620px at 78% -10%, rgba(255,179,64,.16), transparent 60%),
       radial-gradient(900px 700px at 8% 108%, rgba(31,168,154,.14), transparent 60%),
@@ -132,13 +136,31 @@
     #info { left: 10px; bottom: 168px; }
     button { padding: 9px 13px; }
   }
+.name-tag{text-align:center;line-height:1.35;font-family:Paperlogy,"Malgun Gothic",sans-serif}.name-tag i{display:block;font-style:normal;font-weight:500;font-size:9.5px;color:#cfdcf0}.name-tag em{font-style:normal;margin-left:5px;color:#ffd98a}.name-tag em.al{background:#e0452c;color:#fff!important;border-radius:6px;padding:0 5px}
+  .bubble{font-family:Paperlogy}#status,button,#roster{font-family:Paperlogy,"Malgun Gothic",sans-serif}body{background:linear-gradient(180deg,#cfe3f2 0%,#eaf2f8 55%,#dbe7f0 100%);color:#1d2b3a}
+    .name-tag{font-size:12px;background:rgba(255,255,255,.95);color:#1d2b3a;border-color:rgba(29,43,58,.18);font-weight:700;box-shadow:0 3px 9px rgba(40,70,100,.2);padding:3px 9px}.name-tag em{color:#b4580c}
+    .bubble{box-shadow:0 6px 16px rgba(40,70,100,.25)}.bubble.alert{background:#d8432b;color:#fff;border-color:#d8432b}.bubble.alert::after{border-top-color:#d8432b}
+    #status{background:#fff;border-color:rgba(29,43,58,.12);box-shadow:0 6px 18px rgba(40,70,100,.15)}#status span:last-child{color:#56687b}#hint{color:#56687b;text-shadow:none}
+    #controls{background:none;right:320px}button{background:#fff;color:#1d2b3a;border-color:rgba(29,43,58,.16);box-shadow:0 3px 10px rgba(40,70,100,.14)}button.view.sel{background:#1d2b3a;color:#fff;border-color:#1d2b3a}#crewRow{display:none}
+    #roster{position:fixed;top:14px;right:14px;bottom:14px;width:304px;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 8px 26px rgba(40,70,100,.18);z-index:9;overflow:auto}
+    #roster h2{font-size:17px;margin:0 0 2px;font-weight:800}#roster small{color:#56687b;font-size:12px}#roster button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;font-family:inherit}
+  #roster button:focus-visible,#controls button:focus-visible{outline:3px solid #2b86c9;outline-offset:2px}
+  #roster .zone{font-size:14px;margin:14px 0 4px;font-weight:900;display:flex;align-items:center;gap:7px}#roster .zone::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--z)}
+  #roster .who-row{display:grid;grid-template-columns:1fr auto;padding:6px 4px;border-top:1px solid #e6edf3;font-size:14px;line-height:1.35}#roster .who-row:hover,#roster .who-row.sel{background:#eaf2f8}
+  #roster strong{font-weight:700}#roster .who-row span{grid-column:1/3;font-weight:500;font-size:12.5px;color:#56687b}#roster .who-row b{font-size:12.5px;font-weight:700;color:#56687b}#roster .who-row b.a{color:#c9361f}
+  #btnRoster{display:none}body.meeting #roster{visibility:hidden}
+  #log,#info{background:#fff;border-color:rgba(29,43,58,.12);box-shadow:0 8px 26px rgba(40,70,100,.18)}#log{width:304px}#log h2,#info .role,#logList .cap{color:#b4580c}#logList p,#info p{color:#33465a}#logList b,#info h2{color:#1d2b3a}
+  @media (max-height:820px){#roster{padding:12px 16px}#roster .zone{margin:9px 0 2px}#roster .who-row{padding:3px 4px;font-size:13px}#roster .who-row span{font-size:11.5px}}
+  @media (max-width:999px){#controls{right:0}#btnRoster{display:block}#roster{visibility:hidden;bottom:auto;max-height:calc(100% - 140px);width:min(320px,calc(100vw - 28px));z-index:20}#roster.open{visibility:visible}}
+  @media (max-width:640px){.name-tag{font-size:10px;padding:2px 6px}#log{width:min(304px,calc(100vw - 20px));max-height:26vh}#info{bottom:124px}#hint{top:58px}}
+  body.meeting .cap-tag { visibility: hidden; }
 </style>
 </head>
 <body>
 <div id="scene" aria-label="AI 사단 3D 사무실"></div>
 <div id="err" role="alert"></div>
 
-<div class="hud" id="status"><span class="live"></span><b id="statusTitle">사무실 현황</b><span id="statusSub">크루 7명 · 노션 실시간 연동 아님, 시안 예시</span></div>
+<div class="hud" id="status"><span class="live"></span><b id="statusTitle">사무실 현황</b><span id="statusSub"></span></div>
 <div class="hud" id="hint">드래그해서 돌려보고, 캐릭터를 눌러 보세요</div>
 
 <aside class="hud" id="log" aria-live="polite">
@@ -152,14 +174,14 @@
   <p id="infoText"></p>
 </aside>
 
+<aside id="roster" aria-label="담당표"><h2>담당표</h2><small id="rosterSum"></small><div id="rosterList"></div></aside>
 <nav class="hud" id="controls">
-  <div class="row" id="crewRow"></div>
   <div class="row">
     <button class="primary" id="btnMeeting">스크럼 회의 시작</button>
     <button id="btnWork" disabled>업무로 돌아가기</button>
     <button class="view sel" data-view="all">전체 보기</button>
     <button class="view" data-view="meeting">회의실</button>
-    <button class="view" data-view="desks">업무 책상</button>
+    <button id="btnRoster" aria-expanded="false">담당표</button>
   </div>
 </nav>
 
@@ -175,50 +197,53 @@ function initOffice() {
   });
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- crew data (roles from the division's own division of labour) ---------- */
-  var CREW = [
-    { id:"pickle", tag:[0.42,2.02], bub:[0.15,2.52], name:"피클",   role:"검수 · 브리핑",   color:0x58b368, css:"#58b368", skin:0xf6cfa8, hair:0x2e7d46, kind:"pickle",
-      home:[-5.2,-2.42], homeRot:Math.PI, pose:"desk",
-      path:[[-5.2,-1.72],[-0.95,-1.72],[-0.95,-1.15],[1.35,-1.15]], meetRot:0,
-      doing:"책상에서 검수 대기와 아침 브리핑을 정리하고 있어요.",
-      report:"검수 대기부터 정리했어요. 캡틴 확인만 남았어요." },
-    { id:"muse", tag:[0.45,1.8], bub:[0.2,2.34], name:"뮤즈",     role:"조사 · 감시",     color:0x8b6fd8, css:"#8b6fd8", skin:0xf3c6a5, hair:0x4a3577, kind:"star",
-      home:[-2.6,-2.42], homeRot:Math.PI, pose:"desk",
-      path:[[-2.6,-1.72],[-0.95,-1.72],[-0.95,-1.25],[2.8,-1.25]], meetRot:0,
-      doing:"공개 웹을 감시하면서 새 소식을 찾고 있어요.",
-      report:"공개 웹 감시 중이에요. 새 소식은 바로 올릴게요." },
-    { id:"claude", tag:[-0.42,1.8], bub:[-0.78,2.42], name:"클로드", role:"네이버페이 · 리뷰", color:0xe8843c, css:"#e8843c", skin:0xf6cfa8, hair:0x9c4a1a, kind:"snail",
-      home:[-5.2,0.18], homeRot:Math.PI, pose:"desk", alert:true,
-      path:[[-5.2,1.75],[-0.95,1.75],[-0.95,0.6],[0.15,0.6]], meetRot:Math.PI/2,
-      doing:"맡은 리뷰와 포인트 챙기기를 진행 중이에요. 캡틴 확인이 필요한 건이 있어요.",
-      report:"리뷰 초안은 됐어요. 캡틴 확인 한 건 부탁드려요." },
-    { id:"codex", tag:[0.45,1.8], bub:[0.25,2.34], name:"Codex",   role:"코드 검토",       color:0x3d5a80, css:"#5b84b8", skin:0xe8b48f, hair:0x1d2733, kind:"glasses",
-      home:[-2.6,0.18], homeRot:Math.PI, pose:"desk",
-      path:[[-2.6,1.85],[1.35,1.85],[1.35,2.35]], meetRot:Math.PI,
-      doing:"코드와 링크가 실제로 동작하는지 점검하고 있어요.",
-      report:"링크 동작 점검 중이에요. 안 눌리는 건 표시해 뒀어요." },
-    { id:"chatgpt", tag:[0,1.92], bub:[-0.3,2.44], name:"챗GPT", role:"조사 지원",       color:0x1fa89a, css:"#1fa89a", skin:0xf3c6a5, hair:0x0d5c53, kind:"cap",
-      home:[3.85,-3.95], homeRot:Math.PI, pose:"board",
-      path:[[4.25,-2.3],[4.25,-1.15]], meetRot:0,
-      doing:"화이트보드 앞에서 조사 자료를 비교표로 정리하고 있어요.",
-      report:"조사 자료를 모아 비교표로 정리 중이에요." },
-    { id:"gurumi", tag:[-0.3,2.0], bub:[-0.35,2.5], name:"구르미(키링)", role:"조사 · 지원",     color:0x7fb6e8, css:"#7fb6e8", skin:0xf8d7b8, hair:0xffffff, kind:"cloud",
-      home:[4.55,3.5], homeRot:Math.PI, pose:"sofa",
-      path:[[4.55,2.95],[2.8,2.45]], meetRot:Math.PI,
-      doing:"라운지에서 대기 중이에요. 일이 생기면 바로 투입돼요.",
-      report:"대기 중이에요. 필요하면 바로 투입될게요." },
-    { id:"duet", tag:[0.45,1.8], bub:[0.2,2.34], name:"듀엣", role:"대기 업무 처리", color:0xe86a92, css:"#e86a92", skin:0xf6cfa8, hair:0x8a2f4d, kind:"ring",
-      home:[0,-2.42], homeRot:Math.PI, pose:"desk",
-      path:[[0,-1.72],[-0.95,-1.72],[-0.95,-1.35],[2.8,-1.35]], meetRot:0,
-      doing:"04 DB 대기 업무를 몇 시간마다 확인해 검수 대기까지 올려요. (12/14~20 시험 중)",
-      report:"대기 업무 확인 중이에요. 결과는 검수 대기로 올릴게요." },
-  ];
+  /* ---------- 크루와 담당 (기준: 노션 새 본부 01 공통 기억 · 03 업무 매뉴얼, 2026-12-24) ----------
+     담당이 바뀌면 여기 role 만, 구역이 바뀌면 아래 ZONES 만 고친다. id 는 scripts/update_status.mjs 와 같아야 한다. */
+  var CREW=[
+{id:"pickle",tag:[0,2],bub:[0,2.5],name:"피클",role:"사단장 · 검수 · 아침 브리핑",color:0x58b368,css:"#58b368",skin:0xf6cfa8,hair:0x2e7d46,kind:"pickle",home:[-6.18,2.55],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
+{id:"muse",tag:[0,2],bub:[0,2.5],name:"뮤즈",role:"직구·SNS 조사 · 교차 검토",color:0x8b6fd8,css:"#8b6fd8",skin:0xf3c6a5,hair:0x4a3577,kind:"star",home:[2.0199999999999996,-3.75],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
+{id:"claude",tag:[0,2],bub:[0,2.5],name:"클로드",role:"부동산 블로그 · PC 비서",color:0xe8843c,css:"#e8843c",skin:0xe8b48f,hair:0x9c4a1a,kind:"snail",home:[-6.18,-3.75],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
+{id:"duet",tag:[0,2],bub:[0,2.5],name:"듀엣",role:"리서치 후보 · 야간 대기열",color:0xe86a92,css:"#e86a92",skin:0xf6cfa8,hair:0x8a2f4d,kind:"ring",home:[-4.1,-3.75],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
+{id:"cloud",tag:[0,2],bub:[0,2.5],name:"클로드예약",role:"노션 대기열 · 하루 3회",color:0x8d9bb0,css:"#8d9bb0",skin:0xf3c6a5,hair:0x55617a,kind:"dish",home:[-4.1,2.55],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
+{id:"bird",tag:[0,2],bub:[0,2.5],name:"버드",role:"네이버 부동산 · 블로그 통계",color:0xf2c230,css:"#f2c230",skin:0xe8b48f,hair:0xd9a514,kind:"bird",home:[-2.0199999999999996,-3.75],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
+{id:"instinct",tag:[0,2],bub:[0,2.5],name:"인스팅트",role:"심층 조사 · 경품 후보",color:0xc94f4f,css:"#c94f4f",skin:0xf6cfa8,hair:0x6b2323,kind:"lens",home:[4.1,-3.75],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
+{id:"chatgpt",tag:[0,2],bub:[0,2.5],name:"챗GPT",role:"기획 · 전략 · 카피",color:0x1fa89a,css:"#1fa89a",skin:0xf3c6a5,hair:0x0d5c53,kind:"cap",home:[6.18,-3.75],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
+{id:"codex",tag:[0,2],bub:[0,2.5],name:"Codex",role:"자동화 · IT",color:0x4f7fb5,css:"#4f7fb5",skin:0xe8b48f,hair:0x1d2733,kind:"glasses",home:[-2.0199999999999996,2.55],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
+{id:"gurumi",tag:[0,2],bub:[0,2.5],name:"구르미(키링)",role:"돈 챙기기 · 만료 알림",color:0x7fb6e8,css:"#7fb6e8",skin:0xf6cfa8,hair:0xffffff,kind:"cloud",home:[3.0599999999999996,2.55],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
+{id:"click",tag:[0,2],bub:[0,2.5],name:"클릭",role:"폰 앱 전용 · 캡틴 개인용",color:0xb5cc3a,css:"#b5cc3a",skin:0xf3c6a5,hair:0x6d7d1a,kind:"phone",home:[5.14,2.55],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."}
+];
   // 04 DB 상태 연결 (결재-91·97): status.js(깃허브 Actions가 30분마다 갱신, 건수만)를 읽어 문구를 바꾼다.
-  var LIVE = window.SADAN_STATUS || null;
-  var BASE_SUB = "크루 7명 · 노션 실시간 연동 아님, 시안 예시";
+  var ZONES = [
+    { name:"부동산 블로그", css:"#e8843c", c:[-4.1,-3.2], crew:["claude","duet","bird"] },
+    { name:"조사 · 기획",   css:"#8b6fd8", c:[4.1,-3.2],  crew:["muse","instinct","chatgpt"] },
+    { name:"운영 · 자동화", css:"#58b368", c:[-4.1,3.1],  crew:["pickle","cloud","codex"] },
+    { name:"캡틴 개인",     css:"#4f9fd6", c:[4.1,3.1],   crew:["gurumi","click"] }
+  ];
+  function crewById(id) { return CREW.filter(function (c) { return c.id === id; })[0]; }
+  // 자리: 구역 안에서 가로로 나란히
+  ZONES.forEach(function (z) { z.crew.forEach(function (id, i) { crewById(id).home = [z.c[0] + (i - (z.crew.length - 1) / 2) * 2.08, z.c[1] - 0.55]; }); });
+  // 회의 자리: 원탁 둘레(동쪽은 캡틴 자리). 자기 자리와 같은 방향부터 채워 길이 덜 엇갈린다.
+  CREW.slice().sort(function (a, b) {
+    function ang(c) { return (Math.atan2(c.home[1], c.home[0]) + Math.PI * 2) % (Math.PI * 2); }
+    return ang(a) - ang(b);
+  }).forEach(function (c, i) {
+    var t = (38 + i * (284 / (CREW.length - 1))) * Math.PI / 180;
+    var mx = Math.cos(t) * 2.35, mz = -0.05 + Math.sin(t) * 1.72;
+    var ax = c.home[0] + (c.home[0] > 0 ? -1.04 : 1.04), az = c.home[1] < 0 ? -1.75 : 1.75;
+    c.path = [[ax, c.home[1]], [ax, az], [mx, mz]];
+    c.meetRot = Math.atan2(-mx, -(mz + 0.05));
+  });
+  // 04 DB 상태 연결 (결재-91·97): status.js(깃허브 Actions가 30분마다 갱신, 건수만)
+  var LIVE = window.SADAN_STATUS || null, TOTAL = [0, 0, 0];
+  var BASE_SUB = "04 DB 연결을 기다리는 중";
   if (LIVE && LIVE.crew) {
-    CREW.forEach(function (c) { var s = LIVE.crew[c.id]; if (!s) return; if (s.doing) c.doing = s.doing; if (s.report) c.report = s.report; c.alert = !!s.alert; });
-    BASE_SUB = "04 DB 기준 · " + (LIVE.updated || "") + " 갱신" + (LIVE.captain ? " · 캡틴 확인 대기 " + LIVE.captain + "건" : "");
+    CREW.forEach(function (c) {
+      var s = LIVE.crew[c.id]; if (!s) return;
+      c.n = [s.open || 0, s.review || 0, s.check || 0];
+      if (s.doing) c.doing = s.doing; if (s.report) c.report = s.report;
+      c.n.forEach(function (v, i) { TOTAL[i] += v; });
+    });
+    BASE_SUB = "04 DB 기준 · " + (LIVE.updated || "") + " 변경 · 크루 " + CREW.length + "명";
   }
 
   /* ---------- renderer / scene ---------- */
@@ -238,20 +263,19 @@ function initOffice() {
   document.body.appendChild(labelRenderer.domElement);
 
   var scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x131b2c, 40, 78);
+  scene.fog = new THREE.Fog(0xdfeaf3, 60, 120);
 
   var camera = new THREE.PerspectiveCamera(37, 1, 0.1, 120);
   var VIEWS = {
     // target sits a little toward the lounge so the whole diorama rides up
     // in frame and the sofa crew clears the bottom controls at 1280x720
-    all:     { pos: [14.6, 13.8, 16.4], tgt: [0, 0.2, 0.65] },
-    meeting: { pos: [9.4, 7.8, 11.6],   tgt: [2.6, 0.7, 0.6] },
-    desks:   { pos: [-0.4, 8.2, 10.8],  tgt: [-3.9, 0.6, -1.2] }
+    all:     { pos: [9.6, 16.6, 18.2], tgt: [0, 0, 0.3] },
+    meeting: { pos: [4.4, 7.4, 9.6], tgt: [0, 0.6, 0] }
   };
   function frameScale() {
     var a = window.innerWidth / window.innerHeight;
-    if (a < 0.8) return 1.85;
-    if (a < 1.45) return 1.24;
+    if (a < 0.8) return 1.62;
+    if (a < 1.45) return 1.22;
     if (window.innerHeight <= 820) return 1.13;
     return 1;
   }
@@ -276,7 +300,7 @@ function initOffice() {
   controls.enablePan = false;
 
 
-  scene.add(new THREE.HemisphereLight(0xe6efff, 0x453526, 0.9));
+  scene.add(new THREE.HemisphereLight(0xe6efff, 0xcfc6b8, 1.25));
   var sun = new THREE.DirectionalLight(0xffe3b3, 2.15);
   sun.position.set(9, 15, 7);
   sun.castShadow = true;
@@ -327,12 +351,12 @@ function initOffice() {
 
   /* ---------- floor slab (floating diorama like the reference) ---------- */
   var floorTex = canvasTex(512, 384, function (g, w, h) {
-    g.fillStyle = "#cf9f68"; g.fillRect(0, 0, w, h);
+    g.fillStyle = "#e9dcc6"; g.fillRect(0, 0, w, h);
     var rows = 8, rh = h / rows;
     for (var i = 0; i < rows; i++) {
-      g.fillStyle = i % 2 ? "#c6955f" : "#d8ab74";
+      g.fillStyle = i % 2 ? "#e4d5bc" : "#ecdfca";
       g.fillRect(0, i * rh, w, rh);
-      g.fillStyle = "rgba(90,58,30,.35)"; g.fillRect(0, i * rh, w, 2);
+      g.fillStyle = "rgba(120,95,60,.22)"; g.fillRect(0, i * rh, w, 2);
       var off = (i % 3) * 170;
       g.fillRect(off, i * rh, 2, rh); g.fillRect((off + 256) % w, i * rh, 2, rh);
       g.fillStyle = "rgba(255,235,200,.10)";
@@ -340,14 +364,14 @@ function initOffice() {
     }
   });
   floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
-  var slabSide = mat(0x27334d, 0.85);
+  var slabSide = mat(0xc3d0dc, 0.85);
   var slab = new THREE.Mesh(
     new THREE.BoxGeometry(15.4, 0.7, 10.9),
     [slabSide, slabSide, new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.8 }), slabSide, slabSide, slabSide]
   );
   slab.position.y = -0.35; slab.receiveShadow = true;
   office.add(slab);
-  var trim = box(15.7, 0.14, 11.2, 0x1a2338, 0, -0.72, 0, 0.9);
+  var trim = box(15.7, 0.14, 11.2, 0xa9bac9, 0, -0.72, 0, 0.9);
   office.add(trim);
   // warm rim light tracing the diorama edge
   var rimMat = new THREE.MeshStandardMaterial({ color: 0xffb340, emissive: 0xff9a2e, emissiveIntensity: 0.85, roughness: 0.4 });
@@ -372,39 +396,23 @@ function initOffice() {
     scene.add(m);
     return m;
   }
-  glowPool(17, 0x2c4c80, 0.75, 0, -2.75, 0);
-  glowPool(10.5, 0xffb36b, 0.22, 1.5, -2.68, 0.5);
-
-  // drifting dust / stars around the floating office
-  var starGeo = new THREE.BufferGeometry();
-  var starPos = [];
-  for (var sti = 0; sti < 300; sti++) {
-    var sx = (Math.random() - 0.5) * 52, sy = -3 + Math.random() * 19, sz = -20 + Math.random() * 30;
-    if (Math.abs(sx) < 10 && sy < 6 && sz > -9) sz -= 13; // keep the office itself clear
-    starPos.push(sx, sy, sz);
-  }
-  starGeo.setAttribute("position", new THREE.Float32BufferAttribute(starPos, 3));
-  var stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
-    color: 0xcfe0ff, size: 0.09, transparent: true, opacity: 0.65, depthWrite: false
-  }));
-  scene.add(stars);
 
   /* ---------- walls, windows, sign ---------- */
-  var wallMat = mat(0xe8e2d4, 0.95);
+  var wallMat = mat(0xf7f9fb, 0.95);
   var backWall = new THREE.Mesh(new THREE.BoxGeometry(15.4, 3.6, 0.24), wallMat);
   backWall.position.set(0, 1.8, -5.45); backWall.receiveShadow = true; backWall.castShadow = true;
   office.add(backWall);
-  var leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.24, 3.6, 10.9), mat(0xdfd7c6, 0.95));
+  var leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.24, 3.6, 10.9), mat(0xe8eff5, 0.95));
   leftWall.position.set(-7.7, 1.8, 0); leftWall.receiveShadow = true; leftWall.castShadow = true;
   office.add(leftWall);
   office.add(box(15.4, 0.16, 0.3, 0x8a6b48, 0, 3.66, -5.45));
   office.add(box(0.3, 0.16, 10.9, 0x8a6b48, -7.7, 3.66, 0));
   // wainscot panelling + baseboards
-  office.add(box(15.4, 1.02, 0.06, 0xdccfb4, 0, 0.51, -5.3, 0.95));
+  office.add(box(15.4, 1.02, 0.06, 0xd5e3ee, 0, 0.51, -5.3, 0.95));
   office.add(box(15.4, 0.09, 0.1, 0x8a6b48, 0, 1.05, -5.29));
   office.add(box(15.4, 0.16, 0.1, 0x6b5136, 0, 0.08, -5.29));
-  for (var wp = -6.4; wp <= 6.5; wp += 1.85) office.add(box(0.09, 0.9, 0.09, 0xcbbc9c, wp, 0.51, -5.28, 0.95));
-  office.add(box(0.06, 1.02, 10.9, 0xd3c4a8, -7.55, 0.51, 0, 0.95));
+  for (var wp = -6.4; wp <= 6.5; wp += 1.85) office.add(box(0.09, 0.9, 0.09, 0xbfd1df, wp, 0.51, -5.28, 0.95));
+  office.add(box(0.06, 1.02, 10.9, 0xc9dae7, -7.55, 0.51, 0, 0.95));
   office.add(box(0.1, 0.09, 10.9, 0x8a6b48, -7.54, 1.05, 0));
   office.add(box(0.1, 0.16, 10.9, 0x6b5136, -7.54, 0.08, 0));
 
@@ -436,24 +444,8 @@ function initOffice() {
       office.add(bulb);
     });
   }
-  stringLights([-7.45, 3.42, -5.22], [7.45, 3.42, -5.22], 8);
-  stringLights([-7.48, 3.42, -5.2], [-7.48, 3.42, 5.2], 6);
 
-  var nightTex = canvasTex(256, 192, function (g, w, h) {
-    var grad = g.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, "#16263f"); grad.addColorStop(1, "#2c4a73");
-    g.fillStyle = grad; g.fillRect(0, 0, w, h);
-    g.fillStyle = "#f5eeda"; g.beginPath(); g.arc(w - 42, 36, 15, 0, 7); g.fill();
-    g.fillStyle = "#16263f"; g.beginPath(); g.arc(w - 34, 30, 13, 0, 7); g.fill();
-    for (var i = 0; i < 70; i++) { g.fillStyle = "rgba(255,255,255," + (0.35 + Math.random() * 0.6) + ")"; g.fillRect(Math.random() * w, Math.random() * h * 0.6, 1.6, 1.6); }
-    for (var b = 0; b < 9; b++) {
-      var bw = 22 + Math.random() * 26, bh = 40 + Math.random() * 80, bx = b * 30 - 6;
-      g.fillStyle = "#0e1a2c"; g.fillRect(bx, h - bh, bw, bh);
-      for (var wy = h - bh + 7; wy < h - 8; wy += 11)
-        for (var wx = bx + 4; wx < bx + bw - 5; wx += 9)
-          if (Math.random() > 0.45) { g.fillStyle = Math.random() > 0.3 ? "#ffd98a" : "#bcd6ff"; g.fillRect(wx, wy, 4, 5); }
-    }
-  });
+  var nightTex=canvasTex(256,192,function(g,w,h){var q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,"#6fb7ea");q.addColorStop(1,"#d8eefb");g.fillStyle=q;g.fillRect(0,0,w,h);g.fillStyle="#fff";[[60,45,16],[80,40,20],[102,46,15],[180,70,13],[196,66,16]].forEach(function(c){g.beginPath();g.arc(c[0],c[1],c[2],0,7);g.fill();});[70,96,60,110,84,66,92].forEach(function(b,i){g.fillStyle=i%2?"#9fb9cc":"#b4cad9";g.fillRect(i*38,h-b,34,b);g.fillStyle="#e9f3fa";for(var y=h-b+8;y<h-6;y+=13)for(var x=i*38+6;x<i*38+28;x+=10)g.fillRect(x,y,5,6);});});
   function window_(x, y, w, h) {
     var grp = new THREE.Group();
     var frame = box(w + 0.14, h + 0.14, 0.08, 0x5b4a36, 0, 0, 0);
@@ -473,7 +465,7 @@ function initOffice() {
   var signTex = canvasTex(512, 128, function (g, w, h) {
     g.fillStyle = "#22314d"; g.fillRect(0, 0, w, h);
     g.strokeStyle = "#ffb340"; g.lineWidth = 5; g.strokeRect(9, 9, w - 18, h - 18);
-    g.fillStyle = "#ffd98a"; g.font = "900 58px Pretendard, sans-serif";
+    g.fillStyle = "#ffd98a"; g.font = "900 58px Paperlogy, sans-serif";
     g.textAlign = "center"; g.textBaseline = "middle";
     g.fillText("AI 사단 본부", w / 2, h / 2 + 2);
   });
@@ -505,82 +497,32 @@ function initOffice() {
   office.add(clockMesh);
 
   /* ---------- desks with glowing monitors ---------- */
-  function screenTex(hue, title) {
-    return canvasTex(256, 160, function (g, w, h) {
-      g.fillStyle = "#101a2a"; g.fillRect(0, 0, w, h);
-      g.fillStyle = hue; g.fillRect(0, 0, w, 26);
-      g.fillStyle = "#0d1522"; g.font = "bold 15px sans-serif"; g.fillText(title, 10, 18);
-      var cols = ["#7ee2a8", "#8fc3ff", "#ffd98a", "#f2a0b5", "#c9d5e6"];
-      for (var r = 0; r < 9; r++) {
-        var x = 12 + (r % 3) * 18;
-        for (var sgm = 0; sgm < 3; sgm++) {
-          var len = 26 + Math.random() * 62;
-          g.fillStyle = cols[(r + sgm) % cols.length];
-          g.globalAlpha = 0.85;
-          g.fillRect(x, 40 + r * 13, len, 6);
-          x += len + 12;
-          if (x > w - 40) break;
-        }
-      }
-      g.globalAlpha = 1;
-    });
-  }
-  var screens = [screenTex("#58b368", "검수 대기"), screenTex("#8b6fd8", "웹 감시"), screenTex("#e8843c", "리뷰 초안"), screenTex("#5b84b8", "코드 점검")];
-
-  function desk(x, z, screen, accent) {
-    var grp = new THREE.Group();
-    grp.add(rbox(2.0, 0.1, 0.95, 0.03, 0xf2ead9, 0, 0.76, 0, 0.55));
-    [[-0.9, -0.38], [0.9, -0.38], [-0.9, 0.38], [0.9, 0.38]].forEach(function (p) {
-      grp.add(box(0.08, 0.72, 0.08, 0x6b5a44, p[0], 0.36, p[1]));
-    });
-    grp.add(box(0.62, 0.5, 0.8, 0xd9cfba, 0.62, 0.46, 0)); // drawer unit
-    grp.add(box(0.4, 0.04, 0.05, 0x8a7a5f, 0.62, 0.58, 0.42));
-    // monitor
-    var mon = new THREE.Group();
-    var scr = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.58, 0.05),
-      [mat(0x1c2436), mat(0x1c2436), mat(0x1c2436), mat(0x1c2436),
-       new THREE.MeshStandardMaterial({ map: screen, emissive: 0xffffff, emissiveMap: screen, emissiveIntensity: 0.85, roughness: 0.35 }),
-       mat(0x1c2436)]);
-    scr.castShadow = true;
-    mon.add(scr);
-    mon.add(box(0.09, 0.3, 0.06, 0x2c3648, 0, -0.42, -0.03));
-    mon.add(box(0.42, 0.04, 0.26, 0x2c3648, 0, -0.57, 0));
-    mon.position.set(-0.18, 1.38, -0.22);
-    grp.add(mon);
-    grp.add(rbox(0.78, 0.045, 0.3, 0.02, 0xe4e8ef, -0.18, 0.83, 0.22, 0.5)); // keyboard
-    var mug = cyl(0.07, 0.06, 0.13, accent, 0.48, 0.88, 0.24, 14);
-    grp.add(mug);
-    grp.add(box(0.3, 0.05, 0.42, accent, -0.78, 0.84, 0.18)); // notebook
-    // chair (south of desk)
-    var chair = new THREE.Group();
-    chair.add(rbox(0.62, 0.1, 0.58, 0.04, accent, 0, 0.47, 0, 0.9));
-    var back = rbox(0.6, 0.72, 0.1, 0.04, accent, 0, 0.92, 0.3, 0.9);
-    back.rotation.x = 0.1; chair.add(back);
-    chair.add(cyl(0.045, 0.045, 0.44, 0x39445a, 0, 0.22, 0, 10));
-    chair.add(cyl(0.3, 0.34, 0.05, 0x39445a, 0, 0.03, 0, 16));
-    chair.position.set(-0.18, 0, 0.78);
-    grp.add(chair);
-    grp.position.set(x, 0, z);
-    office.add(grp);
-    return grp;
-  }
-  desk(-5.2, -3.2, screens[0], 0x58b368);
-  desk(-2.6, -3.2, screens[1], 0x8b6fd8);
-  desk(-5.2, -0.6, screens[2], 0xe8843c);
-  desk(-2.6, -0.6, screens[3], 0x5b84b8);
-  desk(0, -3.2, screenTex("#e86a92", "대기 업무"), 0xe86a92);
+  function desk2(x,z,accent){var d=new THREE.Group();d.add(rbox(1.72,0.09,0.8,0.03,0xffffff,0,0.7,0,0.5));
+   [[-.76,-.3],[.76,-.3],[-.76,.3],[.76,.3]].forEach(function(p){d.add(box(.07,.68,.07,0xb9c3cf,p[0],.34,p[1]));});
+   d.add(rbox(1.72,0.42,0.05,0.02,accent,0,0.46,0.36,0.8));
+   var l=new THREE.Group();l.add(box(.5,.03,.34,0xc7cedb,0,.02,0));var s=box(.5,.32,.025,0xdfe5ee,0,.17,.2);s.rotation.x=.3;l.add(s);l.position.set(-.1,.75,.02);d.add(l);
+   d.add(cyl(.06,.05,.12,accent,.6,.81,.1,14));
+   var ch=new THREE.Group();ch.add(rbox(.6,.1,.56,.04,accent,0,.47,0));ch.add(rbox(.58,.66,.1,.04,accent,0,.86,-.3));ch.add(cyl(.045,.045,.44,0x8794a6,0,.22,0,10));ch.add(cyl(.3,.34,.05,0x8794a6,0,.03,0,16));ch.position.set(0,0,-.74);d.add(ch);
+   d.position.set(x,0,z);office.add(d);}
+  CREW.forEach(function(c){desk2(c.home[0],c.home[1]+0.74,c.color);});
+  ZONES.map(function(z){return [z.name,z.css,z.c[0],z.c[1]];}).forEach(function(z){
+    var col=new THREE.Color(z[1]).lerp(new THREE.Color(0xffffff),.45);
+    var r=rbox(6.7,0.04,3.3,0.02,col.getHex(),z[2],0.02,z[3],.95);r.castShadow=false;office.add(r);
+    var t=canvasTex(1024,150,function(g,w,h){g.fillStyle="#24384d";g.font="900 104px Paperlogy, sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(z[0],w/2,h/2);});
+    var p=new THREE.Mesh(new THREE.PlaneGeometry(4.2,.615),new THREE.MeshBasicMaterial({map:t,transparent:true}));p.rotation.x=-Math.PI/2;p.position.set(z[2],0.06,z[3]+1.27);office.add(p);});
+  (function(){var t=new THREE.Group();t.add(cyl(1.05,1.05,.1,0xffffff,0,.76,0,40));t.add(cyl(.09,.09,.72,0x8794a6,0,.38,0,14));t.add(cyl(.5,.55,.05,0x8794a6,0,.03,0,24));t.position.set(0,0,-.05);office.add(t);})();
 
   /* ---------- whiteboard ---------- */
   var boardTex = canvasTex(384, 256, function (g, w, h) {
     g.fillStyle = "#fdfdf8"; g.fillRect(0, 0, w, h);
-    g.fillStyle = "#22314d"; g.font = "900 30px Pretendard, sans-serif";
-    g.fillText("이번 주 계획", 24, 44);
+    g.fillStyle = "#22314d"; g.font = "900 30px Paperlogy, sans-serif";
+    g.fillText("04 DB 현황", 24, 44);
     g.strokeStyle = "#c8d2e0"; g.lineWidth = 2;
     g.beginPath(); g.moveTo(24, 62); g.lineTo(w - 24, 62); g.stroke();
-    var items = [["브리핑", "#58b368", 0.9], ["감시", "#8b6fd8", 0.65], ["리뷰", "#e8843c", 0.45], ["점검", "#5b84b8", 0.75]];
+    var mx=Math.max(1,TOTAL[0],TOTAL[1],TOTAL[2]);var items=[["진행 "+TOTAL[0],"#58b368",TOTAL[0]/mx],["검수 "+TOTAL[1],"#e8843c",TOTAL[1]/mx],["확인 "+TOTAL[2],"#e0563f",TOTAL[2]/mx]];
     items.forEach(function (it, i) {
       var y = 92 + i * 40;
-      g.fillStyle = "#33415c"; g.font = "bold 21px Pretendard, sans-serif";
+      g.fillStyle = "#33415c"; g.font = "700 21px Paperlogy, sans-serif";
       g.fillText(it[0], 24, y + 7);
       g.fillStyle = "#e6ebf2"; g.fillRect(110, y - 9, 210, 17);
       g.fillStyle = it[1]; g.fillRect(110, y - 9, 210 * it[2], 17);
@@ -593,49 +535,6 @@ function initOffice() {
   office.add(board);
 
   /* ---------- meeting table + captain chair ---------- */
-  var rugTex = canvasTex(256, 256, function (g, w, h) {
-    g.fillStyle = "#31556e"; g.fillRect(0, 0, w, h);
-    g.strokeStyle = "#ffb340"; g.lineWidth = 6; g.strokeRect(14, 14, w - 28, h - 28);
-    g.strokeStyle = "rgba(255,255,255,.25)"; g.lineWidth = 3; g.strokeRect(34, 34, w - 68, h - 68);
-    g.strokeStyle = "rgba(255,217,138,.4)"; g.lineWidth = 2.5;
-    for (var dI = -2; dI < 6; dI++) {
-      g.beginPath(); g.moveTo(dI * 64, 0); g.lineTo(dI * 64 + 128, h); g.stroke();
-      g.beginPath(); g.moveTo(dI * 64 + 128, 0); g.lineTo(dI * 64, h); g.stroke();
-    }
-    g.fillStyle = "rgba(255,255,255,.16)";
-    for (var i = 0; i < 40; i++) g.fillRect(Math.random() * w, Math.random() * h, 5, 5);
-  });
-  var rug = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.035, 4.4),
-    new THREE.MeshStandardMaterial({ map: rugTex, roughness: 0.95 }));
-  rug.position.set(2.7, 0.02, 0.6); rug.receiveShadow = true;
-  office.add(rug);
-
-  var table = new THREE.Group();
-  table.add(rbox(3.5, 0.12, 1.9, 0.05, 0x8a5a36, 0, 0.78, 0, 0.5));
-  table.add(rbox(3.2, 0.06, 1.6, 0.03, 0xa06a40, 0, 0.86, 0, 0.5));
-  [[-1.55, -0.75], [1.55, -0.75], [-1.55, 0.75], [1.55, 0.75]].forEach(function (p) {
-    table.add(box(0.12, 0.74, 0.12, 0x5f3f24, p[0], 0.37, p[1]));
-  });
-  // tabletop props: laptop, papers, mugs, plant
-  var lap = new THREE.Group();
-  lap.add(box(0.52, 0.035, 0.36, 0xc7cedb, 0, 0.02, 0));
-  var lapScr = box(0.52, 0.36, 0.03, 0x2c3648, 0, 0.19, -0.18);
-  lapScr.rotation.x = -0.28; lap.add(lapScr);
-  lap.position.set(0.7, 0.9, 0.25); lap.rotation.y = -0.4;
-  table.add(lap);
-  table.add(box(0.44, 0.025, 0.6, 0xffffff, -0.8, 0.9, -0.2));
-  table.add(box(0.44, 0.025, 0.6, 0xf2ead9, -0.65, 0.92, 0.35));
-  [[-1.3, 0.55, 0xe8843c], [1.35, -0.5, 0x1fa89a], [0.1, -0.6, 0xf2a0b5]].forEach(function (m) {
-    table.add(cyl(0.07, 0.06, 0.13, m[2], m[0], 0.95, m[1], 14));
-  });
-  var tpot = cyl(0.13, 0.1, 0.18, 0xb8563a, 0, 0.98, 0, 14);
-  table.add(tpot);
-  var tleaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 1), mat(0x4d9a5f, 0.9));
-  tleaf.position.set(0, 1.22, 0); tleaf.castShadow = true;
-  table.add(tleaf);
-  table.position.set(2.8, 0, 0.6);
-  office.add(table);
-
   // captain chair at east head of table, empty, with a star
   var capChair = new THREE.Group();
   capChair.add(rbox(0.72, 0.12, 0.66, 0.05, 0x8a2b3a, 0, 0.5, 0, 0.85));
@@ -654,55 +553,15 @@ function initOffice() {
     mat(0xffc94d, 0.35, 0.6));
   star.position.set(0, 1.62, 0.36); star.castShadow = true;
   capChair.add(star);
-  capChair.position.set(5.15, 0, 0.6);
+  capChair.position.set(1.65, 0, -0.05);
   capChair.rotation.y = -Math.PI / 2;
   office.add(capChair);
   var capTag = document.createElement("div");
-  capTag.className = "name-tag";
+  capTag.className = "name-tag cap-tag";
   capTag.innerHTML = '<span class="dot" style="background:#ffc94d"></span>캡틴 자리';
   var capLabel = new THREE.CSS2DObject(capTag);
-  capLabel.position.set(5.55, 2.12, 0.6);
+  capLabel.position.set(1.65, 2.05, -0.05);
   office.add(capLabel);
-
-  // pendant lamps over meeting table
-  [1.7, 2.8, 3.9].forEach(function (x) {
-    office.add(cyl(0.02, 0.02, 0.55, 0x2c3648, x, 3.55, 0.6, 8));
-    var shade = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.34, 24, 1, true),
-      new THREE.MeshStandardMaterial({ color: 0x22314d, roughness: 0.5, metalness: 0.4, side: THREE.DoubleSide }));
-    shade.position.set(x, 3.12, 0.6); shade.castShadow = true;
-    office.add(shade);
-    var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 12),
-      new THREE.MeshStandardMaterial({ color: 0xffe2ae, emissive: 0xffc978, emissiveIntensity: 2.4 }));
-    bulb.position.set(x, 2.98, 0.6);
-    office.add(bulb);
-  });
-
-  /* ---------- lounge ---------- */
-  var loungeRug = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.035, 36),
-    mat(0xe6d7bd, 0.95));
-  loungeRug.position.set(5.2, 0.02, 3.55); loungeRug.receiveShadow = true;
-  office.add(loungeRug);
-  var sofa = new THREE.Group();
-  sofa.add(rbox(2.7, 0.55, 1.05, 0.14, 0x4a7d8c, 0, 0.42, 0, 0.95));
-  sofa.add(rbox(2.7, 0.85, 0.32, 0.14, 0x41707f, 0, 0.95, 0.42, 0.95));
-  sofa.add(rbox(0.34, 0.5, 1.05, 0.13, 0x41707f, -1.42, 0.78, 0, 0.95));
-  sofa.add(rbox(0.34, 0.5, 1.05, 0.13, 0x41707f, 1.42, 0.78, 0, 0.95));
-  sofa.add(rbox(1.22, 0.22, 0.92, 0.09, 0x5b8d9c, -0.65, 0.72, -0.02, 0.95));
-  sofa.add(rbox(1.22, 0.22, 0.92, 0.09, 0x5b8d9c, 0.65, 0.72, -0.02, 0.95));
-  var throwBlanket = rbox(0.62, 0.07, 1.0, 0.03, 0xf2d492, -1.28, 0.82, 0.05, 0.98);
-  throwBlanket.rotation.z = 0.1;
-  sofa.add(throwBlanket);
-  sofa.add(rbox(0.55, 0.55, 0.18, 0.09, 0xffb340, -0.85, 0.92, 0.28, 0.95));
-  sofa.add(rbox(0.55, 0.55, 0.18, 0.09, 0xf2a0b5, 0.9, 0.92, 0.28, 0.95));
-  sofa.position.set(5.2, 0, 3.98);
-  office.add(sofa);
-  var coffee = new THREE.Group();
-  coffee.add(cyl(0.55, 0.55, 0.06, 0x8a5a36, 0, 0.42, 0, 24));
-  coffee.add(cyl(0.05, 0.05, 0.4, 0x5f3f24, 0, 0.2, 0, 10));
-  coffee.add(cyl(0.07, 0.06, 0.13, 0xffffff, -0.2, 0.52, 0.1, 14));
-  coffee.add(box(0.34, 0.05, 0.46, 0x8b6fd8, 0.22, 0.48, -0.05));
-  coffee.position.set(5.2, 0, 2.82);
-  office.add(coffee);
 
   /* ---------- shelf, plants, extras ---------- */
   var shelf = new THREE.Group();
@@ -717,7 +576,7 @@ function initOffice() {
     }
     shelf.add(box(0.3, 0.05, 2.3, 0x6b5136, 0.05, 0.36 + lvl * 0.66, 0));
   }
-  shelf.position.set(-7.35, 0, 2.6);
+  shelf.position.set(-7.35, 0, -0.05);
   office.add(shelf);
 
   function plant(x, z, s) {
@@ -738,20 +597,6 @@ function initOffice() {
   plant(7.0, -4.7, 1.1);
   plant(7.05, 4.6, 0.95);
   plant(-7.0, 4.7, 0.9);
-
-  // floor lamp by lounge
-  office.add(cyl(0.16, 0.2, 0.05, 0x39445a, 3.35, 0.03, 4.55, 16));
-  office.add(cyl(0.03, 0.03, 1.6, 0x39445a, 3.35, 0.82, 4.55, 8));
-  var lampShade = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.32, 0.42, 20, 1, true),
-    new THREE.MeshStandardMaterial({ color: 0xffe2ae, emissive: 0xffbe78, emissiveIntensity: 0.9, side: THREE.DoubleSide, roughness: 0.8 }));
-  lampShade.position.set(3.35, 1.78, 4.55);
-  office.add(lampShade);
-
-  // water cooler + boxes near left wall
-  office.add(rbox(0.5, 1.0, 0.5, 0.06, 0xdfe6ef, -7.15, 0.5, -0.4, 0.5));
-  var bottle = cyl(0.19, 0.19, 0.55, 0x9fd4f2, -7.15, 1.28, -0.4, 16);
-  bottle.material.transparent = true; bottle.material.opacity = 0.75;
-  office.add(bottle);
 
   /* ---------- characters ---------- */
   function buildCharacter(c) {
@@ -869,12 +714,18 @@ function initOffice() {
       var charm = new THREE.Mesh(new THREE.OctahedronGeometry(0.07), mat(0xf2a0b5, 0.4));
       charm.position.set(0.3, 0.28, 0); headGrp.add(charm);
     }
+
+    function capHair(){var q=new THREE.Mesh(new THREE.SphereGeometry(0.32,20,12,0,Math.PI*2,0,Math.PI*0.52),mat(c.hair,0.75));q.position.y=0.04;headGrp.add(q);}
+    if(c.kind==="dish"){capHair();headGrp.add(cyl(0.02,0.02,0.22,0x39445a,0,0.42,0,8));var ds=new THREE.Mesh(new THREE.SphereGeometry(0.17,18,10,0,Math.PI*2,0,Math.PI*0.4),new THREE.MeshStandardMaterial({color:0xf2f5fa,side:THREE.DoubleSide,roughness:.4}));ds.rotation.x=2.4;ds.position.set(0,0.6,0.1);headGrp.add(ds);}
+    if(c.kind==="bird"){capHair();var bk=new THREE.Mesh(new THREE.ConeGeometry(0.08,0.2,12),mat(0xe8742c,0.5));bk.rotation.x=Math.PI/2;bk.position.set(0,-0.04,0.36);headGrp.add(bk);[-1,0,1].forEach(function(s){var f=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.24,8),mat(0xf2c230,0.7));f.position.set(0.09*s,0.42,0);f.rotation.z=-0.5*s;headGrp.add(f);});}
+    if(c.kind==="lens"){capHair();var lr=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.03,10,24),mat(0xffd98a,0.3,0.7));lr.position.set(0.3,0.36,0.06);headGrp.add(lr);var lh=cyl(0.022,0.022,0.2,0x6b5136,0.3,0.15,0.06,8);headGrp.add(lh);}
+    if(c.kind==="phone"){capHair();var ph=rbox(0.2,0.34,0.04,0.02,0x1a2233,0.36,0.3,0.1,0.3);headGrp.add(ph);var ps=box(0.16,0.28,0.01,0x9fe0ff,0.36,0.3,0.126,0.3);headGrp.add(ps);}
     g.add(headGrp);
 
     // name tag + speech bubble
     var tag = document.createElement("div");
     tag.className = "name-tag";
-    tag.innerHTML = '<span class="dot" style="background:' + c.css + '"></span>' + c.name;
+    tag.innerHTML = '<span class="dot" style="background:' + c.css + '"></span>' + c.name + (c.n[2]?'<em class="al">확인 '+c.n[2]+'</em>':'') + (c.n[0]+c.n[1]?'<em>'+(c.n[0]?'진행 '+c.n[0]:'')+(c.n[0]&&c.n[1]?' · ':'')+(c.n[1]?'검수 '+c.n[1]:'')+'</em>':'') + (false?'<i>'+c.role+'</i>':'');
     var tagObj = new THREE.CSS2DObject(tag);
     tagObj.position.set(c.tag[0], c.tag[1], 0);
     g.add(tagObj);
@@ -1006,15 +857,28 @@ function initOffice() {
   var selected = null;
   var reportIdx = -1, reportTimer = 0, phaseStart = 0;
 
-  var crewRow = document.getElementById("crewRow");
+  var rosterEl = document.getElementById("roster"), rosterList = document.getElementById("rosterList");
+  document.getElementById("rosterSum").textContent = "진행 " + TOTAL[0] + " · 검수 " + TOTAL[1] + " · 캡틴 확인 " + TOTAL[2];
+  var btnRoster = document.getElementById("btnRoster");
+  btnRoster.addEventListener("click", function () { var on = rosterEl.classList.toggle("open"); btnRoster.setAttribute("aria-expanded", on); });
   var chips = {};
-  CREW.forEach(function (c) {
-    var b = document.createElement("button");
-    b.className = "chip";
-    b.innerHTML = '<span class="dot" style="background:' + c.css + '"></span>' + c.name;
-    b.addEventListener("click", function () { select(c.id, true); });
-    crewRow.appendChild(b);
-    chips[c.id] = b;
+  ZONES.forEach(function (z) {
+    var t = document.createElement("button");
+    t.className = "zone"; t.style.setProperty("--z", z.css); t.textContent = z.name;
+    t.addEventListener("click", function () {
+      rosterEl.classList.remove("open");
+      flyTo([z.c[0] + 3.2, 7.6, z.c[1] + 9.4], [z.c[0], 0.5, z.c[1]]);
+      document.querySelectorAll("button.view").forEach(function (v) { v.classList.remove("sel"); });
+    });
+    rosterList.appendChild(t);
+    z.crew.forEach(function (id) {
+      var c = crewById(id), b = document.createElement("button");
+      var s = [c.n[0] && "진행 " + c.n[0], c.n[1] && "검수 " + c.n[1], c.n[2] && "확인 " + c.n[2]].filter(Boolean).join(" · ") || "대기";
+      b.className = "who-row";
+      b.innerHTML = "<strong>" + c.name + "</strong><b" + (c.n[2] ? ' class="a"' : "") + ">" + s + "</b><span>" + c.role + "</span>";
+      b.addEventListener("click", function () { rosterEl.classList.remove("open"); select(c.id, true); });
+      rosterList.appendChild(b); chips[c.id] = b;
+    });
   });
 
   function select(id, focus) {
@@ -1039,6 +903,8 @@ function initOffice() {
     Object.keys(chips).forEach(function (k) { chips[k].classList.remove("sel"); });
   });
 
+  // 한 번이라도 움직이면 안내 문구는 치운다
+  document.addEventListener("pointerdown", function () { document.getElementById("hint").style.display = "none"; }, { once: true });
   // camera fly-to
   var fly = null;
   function flyTo(pos, tgt) {
@@ -1061,30 +927,22 @@ function initOffice() {
     a.bubble.textContent = text;
     a.bubble.classList.toggle("alert", !!alert);
     a.bubble.classList.add("on");
-    if (a.tag) a.tag.classList.add("dim");
+    a.tag.style.visibility = "hidden";
+    
   }
   function hideBubble(a) {
     a.bubble.classList.remove("on");
     a.bubble.style.marginTop = "";
+    a.tag.style.visibility = "";
     if (a.tag) a.tag.classList.remove("dim");
   }
-  // 확인 필요 말풍선: 여러 명이면 이름을 붙이고 높이를 엇갈리게 띄워 겹치지 않게 한다(2026-12-12 비서).
-  function refreshAlert() {
-    var k = 0;
-    agents.forEach(function (a) {
-      if (a.data.alert && mode === "work") {
-        showBubble(a, "! " + a.data.name + " · 캡틴 확인 필요", true);
-
-        k++;
-      } else if (!a.speaking) hideBubble(a);
-    });
-  }
-  refreshAlert();
+  // 캡틴 확인 건수는 이름표의 빨간 표시로 보여 준다.
+  function refreshAlert() { agents.forEach(hideBubble); }
   // 보이는 말풍선끼리 겹치면 위쪽으로 밀어 올린다(매 화면마다, 2026-12-12 비서).
   function spreadBubbles() {
     var items = [];
     agents.forEach(function (a) {
-      var b = a.bubble; if (!b.classList.contains("on")) return;
+      var b = a.bubble.classList.contains("on") ? a.bubble : a.tag;
       var m = parseFloat(b.style.marginTop) || 0; var r = b.getBoundingClientRect();
       items.push({ b: b, l: r.left, rt: r.right, h: r.height, base: r.top - m });
     });
@@ -1114,7 +972,7 @@ function initOffice() {
     statusTitle.textContent = "스크럼 회의";
     statusSub.textContent = "크루가 회의 테이블로 모이는 중";
     logList.innerHTML = "";
-    logPanel.classList.add("on");
+    logPanel.classList.add("on"); document.body.classList.add("meeting"); rosterEl.classList.remove("open");
     addLog('<span class="cap">캡틴</span> — 다들 모여서 짧게 보고해 줘.');
     agents.forEach(function (a, i) {
       hideBubble(a);
@@ -1211,6 +1069,7 @@ function initOffice() {
       camera.position.set(v.pos[0], v.pos[1], v.pos[2]);
       controls.target.set(v.tgt[0], v.tgt[1], v.tgt[2]);
     }
+    if (w >= 1000) camera.setViewOffset(w, h, 158, 0, w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
     labelRenderer.setSize(w, h);
@@ -1252,7 +1111,7 @@ function initOffice() {
       statusTitle.textContent = "사무실 현황";
       statusSub.textContent = BASE_SUB;
       btnMeeting.disabled = false;
-      logPanel.classList.remove("on");
+      logPanel.classList.remove("on"); document.body.classList.remove("meeting");
       refreshAlert();
       if (selected) select(selected, false);
     }
@@ -1264,13 +1123,6 @@ function initOffice() {
       controls.target.lerpVectors(fly.t0, fly.t1, e);
       if (fly.k >= 1) fly = null;
     }
-    if (!reduced) {
-      stars.rotation.y = elapsed * 0.006;
-      stars.material.opacity = 0.55 + Math.sin(elapsed * 0.9) * 0.14;
-      stringMats.forEach(function (m, i) {
-        m.emissiveIntensity = 1.65 + Math.sin(elapsed * 2.1 + i * 1.4) * 0.35;
-      });
-    }
     controls.update();
     renderer.render(scene, camera);
     labelRenderer.render(scene, camera);
@@ -1278,7 +1130,8 @@ function initOffice() {
   }
   animate();
 }
-setTimeout(initOffice, 0);
+var fontsReady = document.fonts ? Promise.all(["500", "700", "900"].map(function (w) { return document.fonts.load(w + " 20px Paperlogy", "가"); })).catch(function () {}) : Promise.resolve();
+Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 4000); })]).then(initOffice);
 </script>
 </body>
 </html>

@@ -18,13 +18,16 @@ const rows = [];
 let cur;
 do { const j = await query(cur); for (const p of j.results) rows.push({ ai: val(p.properties['담당 AI']), st: val(p.properties['상태']), uc: val(p.properties['사용자 확인']) }); cur = j.has_more ? j.next_cursor : null; } while (cur);
 const open = rows.filter(r => r.st !== '완료' && r.st !== '취소');
-const map = { pickle: '피클', muse: '뮤즈', claude: 'Claude Code', chatgpt: '챗GPT', gurumi: '구르미', keyring: '구르미' };
+// 왼쪽 id 는 index.html 의 CREW 와, 오른쪽 이름은 04 DB '담당 AI' 선택지와 같아야 한다(클릭은 04 DB에 없어 늘 0).
+const map = { pickle: ['피클'], muse: ['뮤즈'], claude: ['클로드', 'Claude Code'], cloud: ['클로드예약', 'Claude 클라우드'], duet: ['듀엣'], bird: ['버드'], instinct: ['인스팅트'], chatgpt: ['챗GPT'], codex: ['Codex'], gurumi: ['구르미'], click: ['클릭'] };
 const crew = {};
-for (const [id, name] of Object.entries(map)) {
-  const mine = open.filter(r => r.ai === name);
-  const prog = mine.filter(r => r.st === '진행 중' || r.st === '대기').length;
-  const rev = mine.filter(r => r.st === '검수 대기').length;
-  const chk = mine.filter(r => r.st === '확인 필요' || r.uc === '확인 대기').length;
+for (const [id, names] of Object.entries(map)) {
+  const mine = open.filter(r => names.includes(r.ai));
+  // 한 업무는 한 번만 센다: 캡틴 확인 > 검수 대기 > 진행
+  const needs = r => r.st === '확인 필요' || r.uc === '확인 대기';
+  const chk = mine.filter(needs).length;
+  const rev = mine.filter(r => !needs(r) && r.st === '검수 대기').length;
+  const prog = mine.length - chk - rev;
   const parts = [];
   if (prog) parts.push(`진행 중 ${prog}건`); if (rev) parts.push(`검수 대기 ${rev}건`); if (chk) parts.push(`캡틴 확인 필요 ${chk}건`);
   const doing = parts.length ? parts.join(' · ') + '이에요.' : '지금 맡은 일이 없어요. 부르시면 바로 투입돼요.';
