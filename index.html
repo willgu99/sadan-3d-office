@@ -209,7 +209,6 @@ function initOffice() {
 {id:"instinct",tag:[0,2],bub:[0,2.5],name:"인스팅트",role:"심층 조사 · 경품 후보",color:0xc94f4f,css:"#c94f4f",skin:0xf6cfa8,hair:0x6b2323,kind:"lens",home:[4.1,-3.75],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
 {id:"chatgpt",tag:[0,2],bub:[0,2.5],name:"챗GPT",role:"기획 · 전략 · 카피",color:0x1fa89a,css:"#1fa89a",skin:0xf3c6a5,hair:0x0d5c53,kind:"cap",home:[6.18,-3.75],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
 {id:"codex",tag:[0,2],bub:[0,2.5],name:"Codex",role:"자동화 · IT",color:0x4f7fb5,css:"#4f7fb5",skin:0xe8b48f,hair:0x1d2733,kind:"glasses",home:[-2.0199999999999996,2.55],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
-{id:"gurumi",tag:[0,2],bub:[0,2.5],name:"구르미(키링)",role:"돈 챙기기 · 만료 알림",color:0x7fb6e8,css:"#7fb6e8",skin:0xf6cfa8,hair:0xffffff,kind:"cloud",home:[3.0599999999999996,2.55],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."},
 {id:"click",tag:[0,2],bub:[0,2.5],name:"클릭",role:"폰 앱 전용 · 캡틴 개인용",color:0xb5cc3a,css:"#b5cc3a",skin:0xf3c6a5,hair:0x6d7d1a,kind:"phone",home:[5.14,2.55],homeRot:0,pose:"desk",n:[0,0,0],doing:"지금 맡은 일이 없어요. 부르시면 바로 투입돼요.",report:"새로 보고할 건 없어요."}
 ];
   // 04 DB 상태 연결 (결재-91·97): status.js(깃허브 Actions가 30분마다 갱신, 건수만)를 읽어 문구를 바꾼다.
@@ -217,7 +216,7 @@ function initOffice() {
     { name:"부동산 블로그", css:"#e8843c", c:[-4.1,-3.2], crew:["claude","duet","bird"] },
     { name:"조사 · 기획",   css:"#8b6fd8", c:[4.1,-3.2],  crew:["muse","instinct","chatgpt"] },
     { name:"운영 · 자동화", css:"#58b368", c:[-4.1,3.1],  crew:["pickle","cloud","codex"] },
-    { name:"캡틴 개인",     css:"#4f9fd6", c:[4.1,3.1],   crew:["gurumi","click"] }
+    { name:"캡틴 개인",     css:"#4f9fd6", c:[4.1,3.1],   crew:["click"] }
   ];
   function crewById(id) { return CREW.filter(function (c) { return c.id === id; })[0]; }
   // 자리: 구역 안에서 가로로 나란히

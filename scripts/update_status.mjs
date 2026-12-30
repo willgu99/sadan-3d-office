@@ -19,7 +19,7 @@ let cur;
 do { const j = await query(cur); for (const p of j.results) rows.push({ ai: val(p.properties['담당 AI']), st: val(p.properties['상태']), uc: val(p.properties['사용자 확인']) }); cur = j.has_more ? j.next_cursor : null; } while (cur);
 const open = rows.filter(r => r.st !== '완료' && r.st !== '취소');
 // 왼쪽 id 는 index.html 의 CREW 와, 오른쪽 이름은 04 DB '담당 AI' 선택지와 같아야 한다(클릭은 04 DB에 없어 늘 0).
-const map = { pickle: ['피클'], muse: ['뮤즈'], claude: ['클로드', 'Claude Code'], cloud: ['클로드예약', 'Claude 클라우드'], duet: ['듀엣'], bird: ['버드'], instinct: ['인스팅트'], chatgpt: ['챗GPT'], codex: ['Codex'], gurumi: ['구르미'], click: ['클릭'] };
+const map = { pickle: ['피클'], muse: ['뮤즈'], claude: ['클로드', 'Claude Code'], cloud: ['클로드예약', 'Claude 클라우드'], duet: ['듀엣'], bird: ['버드'], instinct: ['인스팅트'], chatgpt: ['챗GPT'], codex: ['Codex'], click: ['클릭'] };
 const crew = {};
 for (const [id, names] of Object.entries(map)) {
   const mine = open.filter(r => names.includes(r.ai));
